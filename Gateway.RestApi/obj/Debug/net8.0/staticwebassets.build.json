@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "A/1PcRJrTmWoIvpnnRxzDQQ/n4Z+VnMW6O2oG9HV0ko=",
+  "Source": "Gateway.RestApi",
+  "BasePath": "_content/Gateway.RestApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
