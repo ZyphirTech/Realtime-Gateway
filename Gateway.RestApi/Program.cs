@@ -1,22 +1,28 @@
-using System.Text;
-using System.Text.Json;
 using NATS.Client;
+using Serilog;
+using WebApplication1.Endpoints;
+using WebApplication1.Shared;
 
 var builder = WebApplication.CreateBuilder(args);
 
-using var nc = new ConnectionFactory().CreateConnection("nats://localhost:4222");
+Log.Logger = new LoggerConfiguration()
+  .ReadFrom.Configuration(builder.Configuration)
+  .Enrich.FromLogContext()
+  .WriteTo.Console()
+  .CreateLogger();
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
-    {
-        policy
-            .AllowAnyOrigin()
-            .AllowAnyMethod()
-            .AllowAnyHeader();
-    });
+  options.AddPolicy("AllowAll", policy =>
+  {
+    policy
+          .AllowAnyOrigin()
+          .AllowAnyMethod()
+          .AllowAnyHeader();
+  });
 });
 
+builder.Services.AddShared(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -26,21 +32,12 @@ app.UseCors("AllowAll");
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+  app.UseSwagger();
+  app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
 
-app.MapPost("/emit", () =>
-{
-  var payload = new { message = "hola realtime 🚀" };
-  var json = JsonSerializer.Serialize(payload);
-
-  nc.Publish("events.test", Encoding.UTF8.GetBytes(json));
-  return Results.Ok("Message emitted");
-})
-.WithName("MessageEmitter")
-.WithOpenApi();
+app.MapMessageEndpoints();
 
 app.Run();

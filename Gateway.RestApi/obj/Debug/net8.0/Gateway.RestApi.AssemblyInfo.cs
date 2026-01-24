@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Gateway.RestApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1e4b946045e32cf7fb2d7bd9ab1cbfe61d9dce58")]
 [assembly: System.Reflection.AssemblyProductAttribute("Gateway.RestApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Gateway.RestApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
