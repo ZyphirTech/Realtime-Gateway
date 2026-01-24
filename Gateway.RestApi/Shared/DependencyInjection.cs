@@ -4,6 +4,8 @@ using NATS.Client;
 using WebApplication1.Shared.Application;
 using WebApplication1.Shared.Application.Common.Abstractions;
 using WebApplication1.Shared.Application.Common.Behaviours;
+using WebApplication1.Shared.Domain.Common;
+using WebApplication1.Shared.Infrastructure.Persistence;
 
 namespace WebApplication1.Shared;
 
@@ -18,18 +20,18 @@ public static class DependencyInjection
 
   private static void AddRepository(this IServiceCollection services, IConfiguration configuration)
   {
-    // var connectionString = configuration.GetConnectionString("DefaultConnection");
+    var connectionString = configuration.GetConnectionString("DefaultConnection");
 
-    // if (string.IsNullOrEmpty(connectionString))
-    //   throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
-
-
-    // services.AddDbContext<ApplicationDbContext>(options =>
-    //     options.UseNpgsql(connectionString));
+    if (string.IsNullOrEmpty(connectionString))
+      throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
 
 
-    // // Register IRepository as the DbContext
-    // services.AddScoped<IRepository>(provider => provider.GetRequiredService<ApplicationDbContext>());
+    services.AddDbContext<ApplicationDbContext>(options =>
+        options.UseNpgsql(connectionString));
+
+
+    // Register IRepository as the DbContext
+    services.AddScoped<IRepository>(provider => provider.GetRequiredService<ApplicationDbContext>());
   }
 
   private static void AddApplicationRepository(this IServiceCollection services)
